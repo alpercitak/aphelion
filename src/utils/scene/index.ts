@@ -126,6 +126,14 @@ export const SCENES = [
       'A gyroscope in polar orbit slowly tips and turns as a spinning planet curves and drags spacetime around it.',
     component: lazy(() => import('@/features/frame-dragging')),
   },
+  {
+    id: 'gravitational-wave-detector',
+    title: 'Wave Detector',
+    subtitle: 'Interferometer · Chirp',
+    description:
+      'A passing gravitational wave stretches one arm of an interferometer and squeezes the other, tracing the chirp of an inspiral.',
+    component: lazy(() => import('@/features/gravitational-wave-detector')),
+  },
 ];
 
 export const getScene = (id: string) => {
