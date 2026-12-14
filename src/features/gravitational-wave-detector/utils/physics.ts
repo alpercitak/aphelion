@@ -1,7 +1,7 @@
 import { Vector3 } from 'three';
 import { GRAVITATIONAL_CONSTANT, SOLAR_MASS_KG, SPEED_OF_LIGHT } from '@/utils/physics';
 import { MPC_IN_M, SIGNAL_DURATION, START_FREQUENCY } from '../constants';
-import type { Polarization, SceneParams } from '../types';
+import type { SceneParams } from '../types';
 
 /** GM/c³ of one solar mass, in seconds. */
 const SOLAR_TIME = (GRAVITATIONAL_CONSTANT * SOLAR_MASS_KG) / SPEED_OF_LIGHT ** 3;
@@ -44,12 +44,8 @@ export const waveAt = (
   const frequency = frequencyAt(tau, chirpMass);
   const h = amplitude(frequency, chirpMass, distance);
   const phase = -2 * (tau / (5 * chirpMass * SOLAR_TIME)) ** (5 / 8);
-  const components: Record<Polarization, [number, number]> = {
-    plus: [Math.cos(phase), 0],
-    cross: [0, Math.cos(phase)],
-    circular: [Math.cos(phase), Math.sin(phase)],
-  };
-  const [plus, cross] = components[polarization];
+  const plus = polarization === 'cross' ? 0 : Math.cos(phase);
+  const cross = polarization === 'plus' ? 0 : polarization === 'cross' ? Math.cos(phase) : Math.sin(phase);
   return { plus: h * plus, cross: h * cross, frequency, timeLeft };
 };
 

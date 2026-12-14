@@ -37,11 +37,10 @@ export const useUpdate = (
     positions.needsUpdate = true;
   }, [polarization, theta, phi, psi, chirpMass, distance, sceneRef]);
 
-  // A new source, or the button, restarts the inspiral
-  // biome-ignore lint/correctness/useExhaustiveDependencies: these are the restart triggers
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `run` is the replay trigger
   useEffect(() => {
     stateRef.current.t = 0;
-  }, [chirpMass, run, stateRef]);
+  }, [run, stateRef]);
 
   useEffect(() => {
     const refs = sceneRef.current;

@@ -33,7 +33,6 @@ export interface SceneRef extends BaseSceneRef {
     planet: Mesh;
     orbitLine: LineLoop;
     field: Group;
-    fieldArrows: Array<ArrowHelper>;
     gyro: Gyroscope;
   };
 }

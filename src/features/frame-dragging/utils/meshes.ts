@@ -51,42 +51,35 @@ export const createOrbitLine = () => {
   return new LineLoop(new BufferGeometry().setFromPoints(points), new LineBasicMaterial({ color: ORBIT_COLOR }));
 };
 
-/** Direction and strength of frame rotation at unit position n, for spin +y: 3(Ĵ·r̂)r̂ − Ĵ. */
-export const dragDirection = (n: Vector3, target: Vector3) => {
-  target.copy(n).multiplyScalar(3 * n.y);
-  target.y -= 1;
-  return target;
-};
-
 /**
- * Arrows along the direction of local frame rotation.
+ * Arrows along 3(Ĵ·r̂)r̂ − Ĵ for spin +y: the direction of local frame rotation.
  * Length falls off more gently than 1/r³ so the outer shell stays visible.
  */
 export const createDragField = () => {
   const field = new Group();
-  const arrows: Array<ArrowHelper> = [];
   for (const radius of FIELD_RADII) {
     for (const latitude of FIELD_LATITUDES) {
       for (let k = 0; k < FIELD_MERIDIANS; k++) {
         const lat = (latitude * Math.PI) / 180;
         const lon = (k / FIELD_MERIDIANS) * Math.PI * 2;
         const n = new Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon));
-        const direction = dragDirection(n, new Vector3());
+        const direction = n.clone().multiplyScalar(3 * n.y);
+        direction.y -= 1;
         const length = (FIELD_ARROW_LENGTH * direction.length() * FIELD_RADII[0]) / radius / 2;
-        const arrow = new ArrowHelper(
-          direction.normalize(),
-          n.multiplyScalar(radius),
-          length,
-          FIELD_COLOR,
-          length * 0.35,
-          length * 0.2,
+        field.add(
+          new ArrowHelper(
+            direction.normalize(),
+            n.multiplyScalar(radius),
+            length,
+            FIELD_COLOR,
+            length * 0.35,
+            length * 0.2,
+          ),
         );
-        arrows.push(arrow);
-        field.add(arrow);
       }
     }
   }
-  return { field, fieldArrows: arrows };
+  return field;
 };
 
 /** Satellite with its gyroscope axis, a ghost axis fixed on the guide star and the path of the axis tip. */

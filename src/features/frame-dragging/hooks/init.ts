@@ -19,13 +19,13 @@ export const useInit = (canvasRef: CanvasRefType, sceneRef: SceneRefType<SceneRe
 
     const planet = createPlanet();
     const orbitLine = createOrbitLine();
-    const { field, fieldArrows } = createDragField();
+    const field = createDragField();
     const gyro = createGyroscope();
     scene.add(planet, orbitLine, field, gyro.satellite, createGuideStar());
 
     sceneRef.current = {
       core: { renderer, scene, camera, orbit, stars },
-      entities: { planet, orbitLine, field, fieldArrows, gyro },
+      entities: { planet, orbitLine, field, gyro },
     };
 
     return dispose;
