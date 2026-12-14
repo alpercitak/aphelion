@@ -5,7 +5,7 @@
 ![Build](https://img.shields.io/github/actions/workflow/status/alpercitak/aphelion/build.yaml?style=flat-square&label=&color=2ea44f)
 ![License](https://img.shields.io/badge/MIT-2ea44f?style=flat-square)
 
-Interactive deep-space physics renderer. Sixteen scenes exploring the most extreme objects in the universe: black holes, gravitational waves, quantum evaporation, cosmic strings. Built with Three.js and React.
+Interactive deep-space physics renderer. Eighteen scenes exploring the most extreme objects in the universe: black holes, gravitational waves, quantum evaporation, cosmic strings. Built with Three.js and React.
 
 **Live demo: [aphelion-app.pages.dev](https://aphelion-app.pages.dev/)**
 
@@ -33,6 +33,8 @@ Each scene is a self-contained physics simulation with real equations driving th
 | 14  | **X-ray Binary**        | A donor star fills its Roche lobe and spills gas through L1. The stream is Coriolis-deflected onto an accretion disk around a neutron star or black hole. Eddington ratio and `kT_in` in the HUD      |
 | 15  | **Alcubierre Warp**     | A ship at rest in a warp bubble. York-time grid with contraction ahead and expansion behind, a negative-energy ring at the waist, streaming stars lensed at the bubble wall                           |
 | 16  | **Time Dilation**       | Clocks hover around a black hole on Flamm's paraboloid. Deeper clocks tick slower, their light arrives redshifted, and pulses sent once per proper second arrive spread out. Optional orbiting clocks |
+| 17  | **Frame Dragging**      | A gyroscope in polar orbit drifts by geodetic and Lense–Thirring precession, magnified to be visible. Altitude and spin sliders, mas/yr in the HUD beside Gravity Probe B's measurements              |
+| 18  | **Wave Detector**       | An L-shaped interferometer stretched by an inspiral chirp. Polarization and sky-direction controls, strain trace, antenna pattern surface and a ring of test masses                                   |
 
 ## Controls
 
@@ -108,6 +110,8 @@ Notable real equations in use:
 - Alcubierre shape function: `f(r) = [tanh σ(r+R) − tanh σ(r−R)] / (2 tanh σR)`, York time `θ = v_s (x/r) df/dr`
 - Warp-bubble negative energy (Pfenning & Ford): `E ≈ −(1/12) v_s² R²/Δ`
 - Gravitational time dilation: `dτ/dt = √(1 − Rₛ/r)` (static), `√(1 − 3Rₛ/2r)` (circular orbit); redshift `1 + z = dt/dτ`
+- Geodetic and Lense–Thirring precession: `Ω = 3(GM)^(3/2) / 2c²r^(5/2)`, polar-orbit average `Ω = GJ / 2c²r³`
+- Interferometer response: `h = F₊h₊ + F×h×`, chirp `f = (5/256τ)^(3/8) (G𝓜/c³)^(−5/8) / π`
 - Accretion luminosity: `L = GMṀ/R`, Eddington `L_Edd ≈ 1.26×10³⁸ (M/M☉) erg/s`
 
 ---

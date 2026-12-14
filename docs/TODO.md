@@ -32,6 +32,10 @@
 - Time Dilation: clock brightness scales as (1+z)⁻¹ for readability; physical surface brightness falls as (1+z)⁻⁴. The emitted line is fixed at 500 nm (Bruton spectrum), and anything past 780 nm is the same dim red (below 380 nm, the same dim violet).
 - Time Dilation: the orbital angle runs 3× faster than coordinate time for visibility; τ and pulse timing are not scaled. Pulses travel strictly radially at coordinate speed (1 − Rₛ/r), with no light bending or aberration.
 - Time Dilation: the inner-clock slider stops at 2 Rₛ so the outermost clock (8×) stays on the 16 Rₛ grid. The black hole is drawn as a sphere at the paraboloid's throat; the embedding is undefined inside Rₛ.
+- Frame Dragging: the planet's spin only changes the orbit-averaged Lense–Thirring rate; the guide star is on the celestial equator (IM Pegasi is at ~17°, which gives GP-B's 39.2 mas/yr), and Earth's oblateness, solar geodetic precession and the within-orbit wobble are ignored.
+- Frame Dragging: the drift is drawn as two independent angles (tilt and turn), not composed rotations, so it is only exact while they are small. Orbit, planet rotation and time lapse run on unrelated display clocks.
+- Wave Detector: Newtonian chirp up to the last stable orbit only (no merger or ringdown), equal masses, no redshift. The circular setting is a face-on binary; there is no inclination control.
+- Wave Detector: one detector with no noise, arm response in the long-wavelength limit, no Earth rotation or light travel time. Arm and test-mass stretch are exaggerated by different factors.
 
 ## Next scenes
 
@@ -39,8 +43,6 @@ Each follows the existing feature layout (`src/features/<scene>/`, registered in
 
 ### Later
 
-- **Frame Dragging**: gyroscopes in polar orbit around a spinning mass precess by the geodetic and Lense–Thirring effects; spin and orbit sliders, HUD in milliarcseconds per year with Gravity Probe B's measured values for Earth.
-- **Gravitational-Wave Detector**: an L-shaped interferometer whose arms stretch and squeeze as a wave passes; polarization (+/×) and sky-direction controls, a strain trace with a chirp from an inspiral, and the detector's antenna pattern.
 - **Relativistic Flight**: fly through a star field near light speed; aberration crowds stars forward, Doppler shifts their colour and beaming changes brightness, plus Terrell rotation of a passing object. Speed slider, HUD with γ and the forward-cone angle.
 - **Galaxy Rotation Curve**: a spiral galaxy with stars orbiting at the speed the visible mass predicts versus the observed flat curve; toggle a dark-matter halo, with a live v(r) plot in the HUD.
 - **Cosmic Expansion**: a comoving grid of galaxies receding with the scale factor a(t); Hubble's law, cosmological redshift of light in transit and the particle horizon, with Ωm, ΩΛ and H₀ sliders.
