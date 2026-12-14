@@ -118,6 +118,14 @@ export const SCENES = [
       'Clocks hover at different distances from a black hole. Deeper clocks tick slower, and their light reaches us redshifted.',
     component: lazy(() => import('@/features/time-dilation')),
   },
+  {
+    id: 'frame-dragging',
+    title: 'Frame Dragging',
+    subtitle: 'Geodetic · Lense–Thirring',
+    description:
+      'A gyroscope in polar orbit slowly tips and turns as a spinning planet curves and drags spacetime around it.',
+    component: lazy(() => import('@/features/frame-dragging')),
+  },
 ];
 
 export const getScene = (id: string) => {
